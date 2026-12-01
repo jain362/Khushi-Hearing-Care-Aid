@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.7;
+    color: #272727;
+    background:
+      radial-gradient(circle at top left, rgba(210, 238, 241, 0.8), transparent 55%),
+      radial-gradient(circle at 120% 0, rgba(216, 183, 122, 0.18), transparent 55%),
+      #F7F3EC;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  
+  :root {
+    /* Light, calm medical theme */
+    --khushi-bg: #F7F3EC;
+    --khushi-surface: #FFFFFF;
+    --khushi-surface-soft: rgba(255, 255, 255, 0.8);
+    --khushi-outline: rgba(204, 193, 173, 0.55);
+    --khushi-text: #272727;
+    --khushi-muted: #5F6368;
+    --khushi-teal: #2A9CA9;
+    --khushi-teal-soft: #D2EEF1;
+    --khushi-indigo: #4B63B5;
+    --khushi-gold: #D8B77A;
+    --khushi-danger: #B25757;
+
+    --radius: 22px;
+  }
+}
+
+@layer components {
+  /* Khushi – Calm primary buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium text-white
+      bg-[var(--khushi-teal)] hover:bg-[#248592]
+      shadow-glass-soft
+      transition-all duration-300 ease-calm;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium
+      text-[var(--khushi-text)]
+      border border-[var(--khushi-outline)] bg-[rgba(247,243,236,0.85)]
+      hover:bg-[rgba(255,255,255,0.95)]
+      transition-all duration-300 ease-calm;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium
+      border border-[var(--khushi-teal)] text-[var(--khushi-teal)]
+      hover:bg-[var(--khushi-teal)] hover:text-white
+      transition-all duration-300 ease-calm;
+  }
+
+  /* Glassmorphism shells */
+  .glass-shell {
+    background: radial-gradient(circle at top left, rgba(210, 238, 241, 0.8), transparent 60%),
+      radial-gradient(circle at 110% 0, rgba(216, 183, 122, 0.22), transparent 60%),
+      var(--khushi-bg);
+  }
+
+  .glass-panel {
+    background: radial-gradient(circle at top left, rgba(210, 238, 241, 0.0), transparent 55%),
+      radial-gradient(circle at bottom right, rgba(216, 183, 122, 0.08), transparent 55%),
+      rgba(255, 255, 255, 0.86);
+    border-radius: 22px;
+    box-shadow: 0 22px 52px rgba(15, 23, 42, 0.09), inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(24px);
+  }
+
+  .glass-chip {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium
+      bg-[rgba(255,255,255,0.9)] border border-[rgba(204,193,173,0.6)] text-[var(--khushi-muted)];
+  }
+
+  .kh-heading {
+    @apply font-heading text-[clamp(2rem,3vw,2.6rem)] text-[var(--khushi-text)];
+  }
+
+  .kh-subheading {
+    @apply font-body text-[clamp(0.95rem,1.4vw,1.1rem)] text-[var(--khushi-muted)];
+  }
+
+  .kh-hindi {
+    font-family: 'Noto Sans Devanagari', system-ui, sans-serif;
+    letter-spacing: 0.01em;
+  }
+
+  .kh-section {
+    @apply section-padding;
+  }
+
+  .kh-shell {
+    @apply min-h-screen glass-shell;
+  }
+
+  /* Sunday ribbon – soft badge (to be toggled by logic) */
+  .kh-sunday-pill {
+    @apply glass-chip text-[var(--khushi-teal)] border-[rgba(42,156,169,0.45)] bg-[rgba(210,238,241,0.9)];
+  }
+
+  .section-padding {
+    @apply py-8 sm:py-12 lg:py-16 xl:py-24;
+  }
+  
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .text-hero {
+    @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-6xl text-[var(--khushi-text)];
+  }
+  
+  .text-subtitle {
+    @apply text-base sm:text-lg md:text-xl lg:text-2xl text-[var(--khushi-muted)];
+  }
+  
+  /* Mobile-first responsive utilities */
+  .mobile-hidden {
+    @apply hidden sm:block;
+  }
+  
+  .mobile-only {
+    @apply block sm:hidden;
+  }
+  
+  .mobile-text-center {
+    @apply text-center sm:text-left;
+  }
+  
+  .mobile-padding {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+  
+  .mobile-margin {
+    @apply my-4 sm:my-6 lg:my-8;
+  }
+  
+  .mobile-grid {
+    @apply grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+  }
+  
+  .mobile-flex-col {
+    @apply flex-col sm:flex-row;
+  }
+  
+  .mobile-text-sm {
+    @apply text-sm sm:text-base lg:text-lg;
+  }
+  
+  .mobile-text-lg {
+    @apply text-lg sm:text-xl lg:text-2xl;
+  }
+  
+  .mobile-text-xl {
+    @apply text-xl sm:text-2xl lg:text-3xl;
+  }
+  
+  .mobile-text-2xl {
+    @apply text-2xl sm:text-3xl lg:text-4xl;
+  }
+  
+  .mobile-text-3xl {
+    @apply text-3xl sm:text-4xl lg:text-5xl;
+  }
+  
+  /* Additional mobile responsive utilities */
+  .mobile-gap {
+    @apply gap-4 sm:gap-6 lg:gap-8;
+  }
+  
+  .mobile-padding-y {
+    @apply py-4 sm:py-6 lg:py-8;
+  }
+  
+  .mobile-padding-x {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+  
+  .mobile-margin-y {
+    @apply my-4 sm:my-6 lg:my-8;
+  }
+  
+  .mobile-margin-x {
+    @apply mx-4 sm:mx-6 lg:mx-8;
+  }
+  
+  /* Mobile-first spacing */
+  .mobile-space-y {
+    @apply space-y-4 sm:space-y-6 lg:space-y-8;
+  }
+  
+  .mobile-space-x {
+    @apply space-x-4 sm:space-x-6 lg:space-x-8;
+  }
+  
+  /* Mobile responsive text sizes */
+  .mobile-heading {
+    @apply text-2xl sm:text-3xl lg:text-4xl xl:text-5xl;
+  }
+  
+  .mobile-subheading {
+    @apply text-lg sm:text-xl lg:text-2xl;
+  }
+  
+  .mobile-body {
+    @apply text-sm sm:text-base lg:text-lg;
+  }
+  
+  .mobile-caption {
+    @apply text-xs sm:text-sm lg:text-base;
+  }
+}
